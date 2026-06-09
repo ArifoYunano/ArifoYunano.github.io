@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Arif Yunan — IT & DevOps Professional</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@300;400;500;600&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:        #0d0f14;
+    --surface:   #141720;
+    --border:    #1e2330;
+    --line:      #252c3d;
+    --accent:    #4f8ef7;
+    --accent2:   #7c5af7;
+    --text:      #dde1ec;
+    --muted:     #6b7490;
+    --tag-bg:    #1a1f2e;
+    --tag-border:#2a3148;
+    --green:     #3dd68c;
+    --mono:      'IBM Plex Mono', monospace;
+    --sans:      'Inter', sans-serif;
+  }
+
+  html, body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+  }
+
+  /* ── grid noise bg ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 40px 40px;
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .card {
+    position: relative;
+    z-index: 1;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 680px;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--border), 0 32px 64px rgba(0,0,0,0.6);
+  }
+
+  /* ── top colour bar ── */
+  .card-bar {
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent2), var(--accent), var(--green));
+  }
+
+  /* ── header ── */
+  .card-header {
+    padding: 2.4rem 2.4rem 1.6rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--green);
+    background: rgba(61,214,140,0.08);
+    border: 1px solid rgba(61,214,140,0.2);
+    border-radius: 99px;
+    padding: 4px 10px;
+    margin-bottom: 1.2rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .status-pill::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 6px var(--green);
+    animation: blink 2s ease-in-out infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .name {
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 0.35rem;
+    color: #fff;
+  }
+
+  .role {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    color: var(--accent);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .tagline {
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.65;
+    max-width: 520px;
+  }
+
+  /* ── body ── */
+  .card-body {
+    padding: 1.8rem 2.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.8rem;
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.9rem;
+  }
+
+  /* ── skills ── */
+  .skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .skill-tag {
+    font-family: var(--mono);
+    font-size: 0.73rem;
+    background: var(--tag-bg);
+    border: 1px solid var(--tag-border);
+    border-radius: 6px;
+    padding: 5px 10px;
+    color: var(--text);
+    letter-spacing: 0.02em;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .skill-tag:hover { border-color: var(--accent); color: var(--accent); }
+
+  .skill-tag.highlight {
+    border-color: rgba(79,142,247,0.35);
+    color: var(--accent);
+    background: rgba(79,142,247,0.07);
+  }
+
+  /* ── certs ── */
+  .cert-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .cert-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.86rem;
+    color: var(--text);
+  }
+  .cert-item::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent2);
+    flex-shrink: 0;
+  }
+
+  /* ── experience strip ── */
+  .exp-strip {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .exp-item {
+    flex: 1;
+    min-width: 140px;
+    background: var(--tag-bg);
+    border: 1px solid var(--tag-border);
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+  }
+  .exp-company {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 2px;
+  }
+  .exp-role {
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .exp-period {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+  }
+
+  /* ── footer links ── */
+  .card-footer {
+    padding: 1.4rem 2.4rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+  }
+
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--tag-border);
+    background: var(--tag-bg);
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .contact-link:hover { color: var(--accent); border-color: var(--accent); }
+  .contact-link svg { flex-shrink: 0; }
+
+  /* ── divider ── */
+  hr.divider { border: none; border-top: 1px solid var(--border); }
+
+  @media (max-width: 520px) {
+    .card-header, .card-body, .card-footer { padding-left: 1.4rem; padding-right: 1.4rem; }
+    .name { font-size: 1.6rem; }
+    .exp-strip { gap: 0.6rem; }
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="card-bar"></div>
+
+  <div class="card-header">
+    <div class="status-pill">Open to Opportunities</div>
+    <div class="name">Arif Yunan</div>
+    <div class="role">IT Infrastructure &amp; DevOps Engineer</div>
+    <p class="tagline">
+      Enterprise IT support engineer transitioning into DevOps — with MNC-level experience in
+      Azure AD, VMware VDI, and ITSM, now building hands-on skills in CI/CD, containerisation,
+      and cloud infrastructure.
+    </p>
+  </div>
+
+  <div class="card-body">
+
+    <!-- Skills -->
+    <div>
+      <div class="section-label">Core Skills</div>
+      <div class="skills-grid">
+        <span class="skill-tag highlight">Azure AD / Entra ID</span>
+        <span class="skill-tag highlight">VMware vSphere</span>
+        <span class="skill-tag highlight">ServiceNow (ITSM)</span>
+        <span class="skill-tag highlight">PowerShell</span>
+        <span class="skill-tag highlight">Microsoft Intune</span>
+        <span class="skill-tag">Linux / Bash</span>
+        <span class="skill-tag">Docker</span>
+        <span class="skill-tag">CI/CD (Jenkins / GitLab CI)</span>
+        <span class="skill-tag">GitHub Actions</span>
+        <span class="skill-tag">AWS / Azure / GCP (basics)</span>
+        <span class="skill-tag">TCP/IP &amp; VLAN</span>
+        <span class="skill-tag">VPN</span>
+        <span class="skill-tag">BitLocker &amp; PKI</span>
+        <span class="skill-tag">Salesforce</span>
+      </div>
+    </div>
+
+    <hr class="divider" />
+
+    <!-- Experience -->
+    <div>
+      <div class="section-label">Experience</div>
+      <div class="exp-strip">
+        <div class="exp-item">
+          <div class="exp-company">Siemens</div>
+          <div class="exp-role">Service Desk Analyst</div>
+          <div class="exp-period">Jan 2025 – Present</div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-company">Monitor ERP</div>
+          <div class="exp-role">IT Support Operations Analyst</div>
+          <div class="exp-period">May – Dec 2024</div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-company">Zebra Technologies</div>
+          <div class="exp-role">Technical Support Engineer</div>
+          <div class="exp-period">Apr – Dec 2023</div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-company">Plexus Mfg.</div>
+          <div class="exp-role">Network Admin Intern</div>
+          <div class="exp-period">Nov 2018 – Mar 2019</div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider" />
+
+    <!-- Certifications -->
+    <div>
+      <div class="section-label">Certifications &amp; Education</div>
+      <div class="cert-list">
+        <div class="cert-item">Cisco Certified Network Associate (CCNA) — Routing &amp; Switching</div>
+        <div class="cert-item">CCNA: Enterprise, Networking, Security &amp; Automation</div>
+        <div class="cert-item">Aviatrix Certified Engineer — Multi-Cloud Network Associate (ACE)</div>
+        <div class="cert-item">Infratify DevOps Bootcamp 2026 <em style="color:var(--muted);font-style:normal;">— In Progress</em></div>
+        <div class="cert-item">B.Eng. Electronic Engineering Technology — UniMAP (2022)</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="card-footer">
+    <a class="contact-link" href="mailto:arifyunan11@gmail.com">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+      arifyunan11@gmail.com
+    </a>
+    <a class="contact-link" href="https://www.linkedin.com/in/arif-yunan-a42b9115b/" target="_blank" rel="noopener">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      LinkedIn
+    </a>
+    <a class="contact-link" href="tel:01111499237">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.06 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 5.61 5.61l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      011-1149 9237
+    </a>
+    <span style="font-family:var(--mono);font-size:0.65rem;color:var(--muted);margin-left:auto;">Bayan Lepas, Penang 🇲🇾</span>
+  </div>
+</div>
+</body>
+</html>
